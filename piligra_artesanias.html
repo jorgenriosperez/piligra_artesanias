@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Piligra Artesanias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown:       hsl(318, 37%, 30%);
+      --brown-dark:  #4E3620;
+      --brown-light: #b0acb0;
+      --cream:       #ffffff;
+      --cream-mid:   hsla(316, 68%, 60%, 0.116);
+      --cream-dark:  #d9c6d3;
+      --text:        #2A1F14;
+      --text-muted:  #7A6452;
+      --border:      rgba(124,92,62,0.18);
+      --border-md:   rgba(124,92,62,0.32);
+      --r:           16px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(227, 53, 195, 0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 62px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--brown-dark);
+      cursor: pointer; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; color: var(--text-muted);
+      padding: 6px 14px; border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { background: var(--cream-mid); color: var(--text); }
+    .nav-btn.active { background: var(--brown); color: #fff; }
+
+    /* PÁGINAS */
+    .page { display: none; padding-top: 62px; min-height: 100vh; }
+    .page.visible { display: block; }
+
+    /* ── PÁGINA 1 ── */
+    .p1-hero {
+      min-height: calc(100vh - 62px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 4rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .p1-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(176,138,101,0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 80% 90%, rgba(124,92,62,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .p1-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--brown-light);
+      border: 1px solid rgba(45, 12, 192, 0.4);
+      border-radius: 20px; padding: 5px 16px; margin-bottom: 2rem;
+    }
+    .p1-badge::before { content: '✦'; font-size: 10px; }
+    .p1-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 600; line-height: 1.1;
+      color: var(--brown-dark); margin-bottom: 0.5rem;
+    }
+    .p1-name em { font-style: italic; color: var(--brown); }
+    .p1-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic; color: var(--brown-light); margin-bottom: 1.75rem;
+    }
+    .p1-desc {
+      font-size: 1rem; font-weight: 300; line-height: 1.8;
+      color: var(--text-muted); max-width: 520px; margin: 0 auto 2.5rem;
+    }
+    .p1-cta {
+      background: var(--brown); color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500;
+      padding: 13px 32px; border-radius: 30px;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .p1-cta:hover { background: var(--brown-dark); transform: translateY(-1px); }
+    .p1-divider { width: 1px; height: 60px; background: var(--border-md); margin: 3rem auto; }
+
+    .p1-about {
+      max-width: 720px; margin: 0 auto;
+      padding: 0 2rem 5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 540px) { .p1-about { grid-template-columns: 1fr; } }
+    .p1-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--r); padding: 1.5rem;
+    }
+    .p1-card-icon { font-size: 2rem; margin-bottom: 10px; }
+    .p1-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--brown-dark); margin-bottom: 6px;
+    }
+    .p1-card-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── PÁGINA 2 ── */
+    .p2-header { padding: 3rem 2.5rem 1rem; border-bottom: 1px solid var(--border); }
+    .p2-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 400;
+      color: var(--brown-dark); margin-bottom: 6px;
+    }
+    .p2-sub { font-size: 0.9rem; color: var(--text-muted); font-weight: 300; }
+
+    .p2-filters {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      padding: 1.25rem 2.5rem; border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      background: transparent; border: 1px solid var(--border-md);
+      border-radius: 20px; padding: 5px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; color: var(--text-muted);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--brown); color: var(--brown); }
+    .filter-btn.active { background: var(--brown); color: #fff; border-color: var(--brown); }
+
+    .p2-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px; padding: 2rem 2.5rem 4rem;
+    }
+    .work-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--r); overflow: hidden; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(124,92,62,0.12);
+      border-color: var(--border-md);
+    }
+    .work-img {
+      width: 100%; height: 150px;
+      display: flex; align-items: center; justify-content: center; font-size: 60px;
+    }
+    .work-body { padding: 12px 14px 16px; }
+    .work-tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.7px;
+      padding: 2px 9px; border-radius: 12px; margin-bottom: 7px;
+    }
+    .work-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.98rem; font-weight: 600;
+      color: var(--text); margin-bottom: 5px;
+    }
+    .work-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(42,31,20,0.5); z-index: 300;
+      align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: var(--r); width: 100%; max-width: 460px;
+      padding: 2rem; position: relative; animation: popIn 0.2s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px;
+      background: none; border: none; cursor: pointer;
+      font-size: 1.2rem; color: var(--text-muted);
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal-emoji { font-size: 76px; text-align: center; padding: 0.75rem 0 1.25rem; }
+    .modal-tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.7px;
+      padding: 2px 9px; border-radius: 12px; margin-bottom: 10px;
+    }
+    .modal-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 600; color: var(--text); margin-bottom: 10px;
+    }
+    .modal-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px; }
+    .modal-detail {
+      font-size: 0.82rem; color: var(--text-muted);
+      border-top: 1px solid var(--border); padding-top: 12px; line-height: 1.7;
+    }
+
+    /* ── PÁGINA 3 ── */
+    .p3-wrap { max-width: 600px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+    .p3-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 400;
+      color: var(--brown-dark); margin-bottom: 8px;
+    }
+    .p3-title em { font-style: italic; color: var(--brown); }
+    .p3-sub {
+      font-size: 0.95rem; color: var(--text-muted);
+      font-weight: 300; line-height: 1.7; margin-bottom: 2.5rem;
+    }
+    .contact-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 2.5rem; }
+    .contact-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--r); padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 16px;
+      cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+    }
+    .contact-item:hover { border-color: var(--border-md); transform: translateX(4px); }
+    .contact-dot {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .contact-dot.ig { background: #fce4ec; }
+    .contact-dot.wa { background: #e8f5e9; }
+    .contact-dot.em { background: #e3f2fd; }
+    .contact-info { flex: 1; }
+    .contact-label {
+      font-size: 0.72rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-muted); margin-bottom: 3px;
+    }
+    .contact-value { font-size: 1rem; font-weight: 500; color: var(--text); }
+    .contact-arrow { font-size: 1rem; color: var(--text-muted); }
+    .p3-note {
+      background: var(--cream-mid); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 1.5rem;
+      font-size: 0.9rem; color: var(--text-muted);
+      line-height: 1.75; font-style: italic; text-align: center;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center; padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+    .footer span { color: var(--brown); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand" onclick="showPage('p1')">✦ Piligra Artesanias</span>
+  <div class="nav-links">
+    <button class="nav-btn active" id="btn-p1" onclick="showPage('p1')">Inicio</button>
+    <button class="nav-btn" id="btn-p2" onclick="showPage('p2')">Mis trabajos</button>
+    <button class="nav-btn" id="btn-p3" onclick="showPage('p3')">Contacto</button>
+  </div>
+</nav>
+
+<!-- PÁGINA 1 -->
+<div class="page visible" id="p1">
+  <div class="p1-hero">
+    <div class="p1-badge">Artesanías hechas a mano</div>
+    <h1 class="p1-name">Piligra <em>Artesanias</em></h1>
+    <p class="p1-tagline">Cada pieza cuenta una historia</p>
+    <p class="p1-desc">
+      Hola, soy artesana apasionada por crear con las manos. Trabajo con distintas técnicas —
+      tejido, arcilla, pintura y más — buscando siempre que cada pieza sea única y especial.
+    </p>
+    <button class="p1-cta" onclick="showPage('p2')">Ver mis trabajos →</button>
+    <div class="p1-divider"></div>
+  </div>
+  <div class="p1-about">
+    <div class="p1-card">
+      <div class="p1-card-icon">🤲</div>
+      <div class="p1-card-title">Hecho a mano</div>
+      <p class="p1-card-text">Cada pieza es trabajada con dedicación, sin producción en serie. Lo que recibís es único.</p>
+    </div>
+    <div class="p1-card">
+      <div class="p1-card-icon">🎨</div>
+      <div class="p1-card-title">Varias técnicas</div>
+      <p class="p1-card-text">Tejido, arcilla, pintura, papel y más. Siempre explorando nuevas formas de crear.</p>
+    </div>
+    <div class="p1-card">
+      <div class="p1-card-icon">⭐</div>
+      <div class="p1-card-title">Piezas únicas</div>
+      <p class="p1-card-text">No hay dos iguales. Cada trabajo tiene su propio carácter y detalle particular.</p>
+    </div>
+    <div class="p1-card">
+      <div class="p1-card-icon">📦</div>
+      <div class="p1-card-title">Encargos</div>
+      <p class="p1-card-text">¿Querés algo personalizado? Acepto encargos con gusto. ¡Escribime!</p>
+    </div>
+  </div>
+  <div class="footer">Hecho con <span>♥</span> — Piligra Artesanias</div>
+</div>
+
+<!-- PÁGINA 2 -->
+<div class="page" id="p2">
+  <div class="p2-header">
+    <h2 class="p2-title">Mis trabajos</h2>
+    <p class="p2-sub">Hacé clic en cualquier pieza para ver más detalles.</p>
+  </div>
+  <div class="p2-filters" id="filters"></div>
+  <div class="p2-grid" id="grid"></div>
+  <div class="footer">Hecho con <span>♥</span> — Piligra Artesanias</div>
+</div>
+
+<!-- PÁGINA 3 -->
+<div class="page" id="p3">
+  <div class="p3-wrap">
+    <h2 class="p3-title">¡Hablemos <em>pronto!</em></h2>
+    <p class="p3-sub">
+      Si te gustó alguna pieza, querés hacer un encargo personalizado o simplemente
+      querés saber más sobre mi trabajo, encontrás acá mis datos. ¡Respondo rápido!
+    </p>
+    <div class="contact-list">
+      <!-- Cambiá @tu.usuario por tu usuario real de Instagram -->
+      <div class="contact-item" onclick="window.open('https://instagram.com/piligra95','_blank')">
+        <div class="contact-dot ig">📷</div>
+        <div class="contact-info">
+          <div class="contact-label">Instagram</div>
+          <div class="contact-value">@piligra95</div>
+        </div>
+        <div class="contact-arrow">→</div>
+      </div>
+      <!-- Cambiá el número por tu número real (con código de país, sin espacios) -->
+      <div class="contact-item" onclick="window.open('https://wa.me/5491100000000','_blank')">
+        <div class="contact-dot wa">💬</div>
+        <div class="contact-info">
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">+54 9 11 0000-0000</div>
+        </div>
+        <div class="contact-arrow">→</div>
+      </div>
+      <!-- Cambiá por tu email real -->
+      <div class="contact-item" onclick="window.open('mailto:tucorreo@email.com')">
+        <div class="contact-dot em">✉️</div>
+        <div class="contact-info">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">tucorreo@email.com</div>
+        </div>
+        <div class="contact-arrow">→</div>
+      </div>
+    </div>
+    <div class="p3-note">
+      "Cada encargo es especial para mí. Contame tu idea y lo hacemos realidad juntos."
+    </div>
+  </div>
+  <div class="footer">Hecho con <span>♥</span> — Piligra Artesanias</div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-emoji" id="mEmoji"></div>
+    <div id="mTag" class="modal-tag"></div>
+    <div class="modal-name" id="mName"></div>
+    <div class="modal-desc" id="mDesc"></div>
+    <div class="modal-detail" id="mDetail"></div>
+  </div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('visible'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    document.getElementById('btn-' + id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  const tagColors = {
+    "Tejido":  { bg:"#F3E5F5", color:"#6A1B9A" },
+    "Arcilla": { bg:"#FBE9E7", color:"#BF360C" },
+    "Pintura": { bg:"#FFF3E0", color:"#E65100" },
+    "Papel":   { bg:"#E8F5E9", color:"#2E7D32" },
+    "Bordado": { bg:"#E3F2FD", color:"#1565C0" },
+  };
+
+  /* ── EDITAR ── */
+  const works = [
+    { id:1,  name:"JAJAJAJA",   cat:"Tejido",  emoji:"🪢", bg:"#F3E5F5", desc:"Colgante de pared hecho con hilo de algodón crudo, con flecos y nudos decorativos.", detail:"Técnica: macramé · Medidas aprox. 40×60 cm" },
+    { id:2,  name:"Tazón de arcilla",   cat:"Arcilla", emoji:"🏺", bg:"#FBE9E7", desc:"Tazón modelado a mano con arcilla natural, terminado con esmalte color arena.", detail:"Apto uso cotidiano · Capacidad 300 ml" },
+    { id:3,  name:"Acuarela botánica",  cat:"Pintura", emoji:"🌿", bg:"#FFF3E0", desc:"Ilustración de plantas en acuarela sobre papel de algodón 300g.", detail:"Medidas: 20×28 cm · Con marco de madera" },
+    { id:4,  name:"Crochet amigurumi",  cat:"Tejido",  emoji:"🧸", bg:"#F3E5F5", desc:"Pequeño oso tejido en crochet con hilo de algodón y relleno de vellón siliconado.", detail:"Altura aprox. 15 cm · Apto para niños" },
+    { id:5,  name:"Tarjeta scrapbook",  cat:"Papel",   emoji:"💌", bg:"#E8F5E9", desc:"Tarjeta artesanal con técnica de scrapbooking, recortes, cintas y papeles decorativos.", detail:"Tamaño A5 plegada · Personalizable" },
+    { id:6,  name:"Cuadro bordado",     cat:"Bordado", emoji:"🌸", bg:"#E3F2FD", desc:"Bordado en bastidor con motivo floral, usando hilos de seda en varios colores.", detail:"Bastidor de 20 cm de diámetro" },
+    { id:7,  name:"Maceta de arcilla",  cat:"Arcilla", emoji:"🪴", bg:"#FBE9E7", desc:"Maceta rústica con textura de huellas y terminación natural sin esmalte.", detail:"Ideal para suculentas · Alto 12 cm" },
+    { id:8,  name:"Señalador tejido",   cat:"Tejido",  emoji:"🔖", bg:"#F3E5F5", desc:"Señalador en crochet con florcita decorativa, ideal para libros o cuadernos.", detail:"Largo 18 cm · Disponible en varios colores" },
+    { id:9,  name:"Pintura abstracta",  cat:"Pintura", emoji:"🎨", bg:"#FFF3E0", desc:"Acrílico sobre tela con paleta cálida, formas orgánicas y textura empastada.", detail:"Medidas: 30×40 cm · Sin marco" },
+    { id:10, name:"Origami decorativo", cat:"Papel",   emoji:"🦢", bg:"#E8F5E9", desc:"Set de figuras de origami en papel japonés, ideal para decoración o regalo.", detail:"Set de 5 figuras · Varios tamaños" },
+  ];
+
+  let active = "Todos";
+  const cats = ["Todos", ...new Set(works.map(w => w.cat))];
+
+  function tagStyle(cat) {
+    const t = tagColors[cat] || { bg:"#eee", color:"#555" };
+    return `background:${t.bg};color:${t.color}`;
+  }
+
+  function renderFilters() {
+    document.getElementById("filters").innerHTML = cats.map(c =>
+      `<button class="filter-btn ${c===active?'active':''}" onclick="setFilter('${c}')">${c}</button>`
+    ).join("");
+  }
+
+  function setFilter(cat) { active = cat; renderFilters(); renderGrid(); }
+
+  function renderGrid() {
+    const list = active === "Todos" ? works : works.filter(w => w.cat === active);
+    document.getElementById("grid").innerHTML = list.map(w =>
+      `<div class="work-card" onclick="openModal(${w.id})">
+        <div class="work-img" style="background:${w.bg}">${w.emoji}</div>
+        <div class="work-body">
+          <span class="work-tag" style="${tagStyle(w.cat)}">${w.cat}</span>
+          <div class="work-name">${w.name}</div>
+          <div class="work-desc">${w.desc}</div>
+        </div>
+      </div>`
+    ).join("");
+  }
+
+  function openModal(id) {
+    const w = works.find(x => x.id === id);
+    document.getElementById("mEmoji").textContent = w.emoji;
+    const tag = document.getElementById("mTag");
+    tag.textContent = w.cat; tag.style = tagStyle(w.cat);
+    document.getElementById("mName").textContent = w.name;
+    document.getElementById("mDesc").textContent = w.desc;
+    document.getElementById("mDetail").textContent = w.detail;
+    document.getElementById("modalOverlay").classList.add("open");
+  }
+
+  document.getElementById("modalOverlay").addEventListener("click", function(e) {
+    if (e.target === this) this.classList.remove("open");
+  });
+  document.getElementById("modalClose").addEventListener("click", () =>
+    document.getElementById("modalOverlay").classList.remove("open")
+  );
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.getElementById("modalOverlay").classList.remove("open");
+  });
+
+  renderFilters();
+  renderGrid();
+</script>
+</body>
+</html>
